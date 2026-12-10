@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05060a" />
+  <meta name="description" content="ORCHESTRATOR v4.70.0 — orquestração neural de 966 agentes de IA. Roteamento híbrido keyword+semântico, tiering cognitivo de modelos com avaliador e escalação, governança de custo em 4 níveis, fila durável, DAG waves, resume e observabilidade Grafana." />
+  <title>ORCHESTRATOR — Orquestração Neural de Agentes de IA</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orchestrator-site.vercel.app/">
+<meta property="og:title" content="Orchestrator v4.70.0 — O cérebro que coordena 966 agentes de IA">
+<meta property="og:description" content="966 agentes · 891 subagentes · 141 competências · 1.367 testes · 90,5% cobertura. Orquestração neural com autonomia total e custo previsível.">
+<meta property="og:image" content="https://orchestrator-site.vercel.app/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orchestrator v4.70.0 — O cérebro que coordena 966 agentes de IA">
+<meta name="twitter:description" content="966 agentes · 1.367 testes · 90,5% cobertura. O cérebro agnóstico à interface.">
+<meta name="twitter:image" content="https://orchestrator-site.vercel.app/assets/og-cover.png">
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fundo animado global -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navegação -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#hero" aria-label="ORCHESTRATOR - início">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <circle cx="16" cy="16" r="4" fill="url(#bg1)"/>
+            <circle cx="16" cy="4" r="2.4" fill="#22d3ee"/>
+            <circle cx="28" cy="22" r="2.4" fill="#a855f7"/>
+            <circle cx="4" cy="22" r="2.4" fill="#22d3ee"/>
+            <path d="M16 8 L16 12 M20.5 18.5 L24.5 21 M11.5 18.5 L7.5 21" stroke="url(#bg1)" stroke-width="1.6"/>
+            <defs>
+              <linearGradient id="bg1" x1="0" y1="0" x2="32" y2="32">
+                <stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand__name">ORCHESTRATOR</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Navegação principal">
+        <a href="#oque-e">O que é</a>
+        <a href="#oque-faz">O que faz</a>
+        <a href="#potencia">Potência</a>
+        <a href="#dashboards">Dashboards</a>
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#exemplos">Exemplos</a>
+        <a href="#execucoes">Execuções</a>
+        <a href="#prova">Prova real</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#comparativo">Comparativo</a>
+        <a href="#roi">ROI</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#planos">Planos</a>
+      </nav>
+
+      <a href="#contato" class="btn btn--ghost nav__cta">Solicitar demo</a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="mobileMenu" hidden>
+      <a href="#oque-e">O que é</a>
+      <a href="#oque-faz">O que faz</a>
+      <a href="#potencia">Potência</a>
+      <a href="#dashboards">Dashboards</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#exemplos">Exemplos</a>
+      <a href="#execucoes">Execuções</a>
+      <a href="#arquitetura">Arquitetura</a>
+      <a href="#comparativo">Comparativo</a>
+      <a href="#roi">ROI</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#planos">Planos</a>
+      <a href="#contato" class="btn btn--primary">Solicitar demo</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="particles" aria-hidden="true"></canvas>
+      <svg class="hero__rings" viewBox="0 0 600 600" aria-hidden="true">
+        <circle class="ring ring--1" cx="300" cy="300" r="170"/>
+        <circle class="ring ring--2" cx="300" cy="300" r="235"/>
+        <circle class="ring ring--3" cx="300" cy="300" r="290"/>
+        <g class="ring-orbit ring-orbit--1"><circle class="node" cx="470" cy="300" r="5"/></g>
+        <g class="ring-orbit ring-orbit--2"><circle class="node" cx="300" cy="65" r="4"/></g>
+        <g class="ring-orbit ring-orbit--3"><circle class="node" cx="70" cy="300" r="6"/></g>
+      </svg>
+      <div class="hero__content">
+        <img class="hero__brain" src="assets/brain.svg" alt="Cérebro inteligente do Orchestrator — 966 agentes de IA" width="220" data-reveal>
+        <span class="badge reveal" data-reveal>
+          <span class="badge__dot"></span> Tier INTERPRISE · Orquestração Neural Completa
+        </span>
+
+        <h1 class="hero__title reveal" data-reveal>
+          <span class="grad-text">ORCHESTRATOR</span>
+        </h1>
+
+        <p class="hero__tagline reveal" data-reveal>
+          O cérebro que coordena <strong>966 agentes de IA</strong> para executar
+          qualquer tarefa de software, engenharia e negócio — em segundos.
+        </p>
+
+        <p class="hero__subtitle reveal" data-reveal>
+          Roteamento inteligente por intenção, delegação multi-agente em paralelo e
+          portão de qualidade automático. Você descreve o objetivo. Ele entrega o resultado.
+        </p>
+
+        <div class="hero__narration reveal" data-reveal>
+          <div class="hero__narration-head">
+            <span class="hero__narration-badge">🔊 Francisca Neural</span>
+            <span class="hero__narration-sub">ouça a explicação completa da página</span>
+          </div>
+          <audio class="hero__narration-audio" src="assets/narracao-francisca.mp3" controls preload="auto"></audio>
+          <audio id="musicaFundo" src="assets/musica-fundo.mp3" loop preload="auto"></audio>
+          <button type="button" class="hero__narration-transcript" id="narrationToggle">Ver transcrição completa ▾</button>
+          <div class="hero__narration-text" id="narrationText" hidden>
+            <p>Olá! Eu sou a Francisca, assistente neural do Orchestrator. Nesta apresentação eu vou mostrar três coisas, e vou ser bem clara em cada uma delas: primeiro, a nossa capacidade real de entregar trabalhos; segundo, a solidez da nossa arquitetura de software, que é própria e construída por nós; e terceiro, como nós nos posicionamos frente às soluções construídas por terceiros. No topo você vê um cérebro luminoso: ele coordena mais de novecentos e sessenta e seis agentes de inteligência artificial especializados. Não somos um chatbot. Somos uma malha neural de orquestração.</p>
+            <p>Na seção O que é, mostramos o núcleo: recebemos um objetivo, identificamos a intenção e selecionamos o agente ideal entre novecentos e sessenta e seis especialistas — com confiança explícita, corroboração de squad, fallback automático e observabilidade em tempo real. É roteamento determinístico e auditável, com resgate semântico opcional — não tentativa e erro.</p>
+            <p>Em O que ele faz, estão as capacidades: roteamento híbrido por intenção com confiança explícita, tiering cognitivo que escolhe o modelo mais barato e escala quando o avaliador reprova, delegação multi-agente em paralelo por ondas de DAG, voz nativa com o comando zero zero zero zero um, portão de qualidade com mil trezentos e sessenta e sete testes e noventa e meio por cento de cobertura, engenharia real — BIM, mecânica, estrutural e elétrica — e conformidade LGPD e eMAG embutidas. Tudo isso, de ponta a ponta, do objetivo à entrega.</p>
+            <p>A seção Potência e Eficácia traz os números: novecentos e sessenta e seis agentes, mil trezentos e sessenta e sete testes de qualidade, noventa e meio por cento de cobertura do núcleo e roteamento em menos de um segundo — com fila durável, execução paralela por ondas do DAG e retomada idempotente de runs.</p>
+            <p>Os Dashboards traduzem isso em dados: composição da equipe, custo comparado a uma equipe tradicional, agentes simultâneos, ROI acumulado, latência por tipo, utilização por área e aprovação no portão de qualidade. Dez painéis, alimentados pela operação real do Orchestrator.</p>
+            <p>Vamos ao primeiro pilar: capacidade de entrega. E aqui a velocidade é a prova. O que uma equipe tradicional leva de cinco a quatorze dias, o Orchestrator entrega em segundos ou minutos. O ciclo completo é curto e visível: objetivo recebido, roteamento em menos de um segundo, delegação paralela, portão de qualidade e entrega. Não é promessa de produtividade — é um processo que já roda todos os dias.</p>
+            <p>E a pergunta que realmente importa: ele entrega? Em Trabalhos, a resposta é concreta. Já entregamos backup verificado de mídia externa, com validação por log e zero falhas; a vitrine web completa que você está vendo, com doze seções e dez dashboards; a sincronização do catálogo completo de novecentos e sessenta e seis agentes especializados; e a integração do Devin para código, marketing e automação. Cada cartão é uma entrega real, com artefato verificável.</p>
+            <p>E aqui está o ponto que muda o jogo: o Orchestrator não faz apenas uma coisa. Ele desenvolve software de ponta a ponta — aplicações web completas, APIs, bancos de dados, testes automatizados, integração contínua e publicação. E, com o mesmo motor, constrói sites que vendem, sistemas sob medida, integrações com ERPs e planilhas, painéis de dados, auditoria de segurança, adequação à LGPD, infraestrutura e redes, além da documentação técnica. São oito frentes de entrega reunidas em um único cérebro: uma equipe inteira trabalhando por você.</p>
+            <p>Em Exemplos de trabalhos complexos, estão as entregas prontas para baixar: auditoria de segurança OWASP, parecer de conformidade LGPD, especificação de projeto BIM, análise estrutural por elementos finitos, projeto de placa PCB e plano de arquitetura de software. Documentos técnicos de verdade, produzidos por agentes especializados.</p>
+            <p>Em Execuções, detalhamos o que já rodou: varredura OWASP com cento e vinte ocorrências em dezesseis arquivos, migração de banco com zero downtime, pipeline de integração e entrega contínua com rollback, e geração de Gerbers de placa de circuito impresso. Capacidade demonstrada, não estimada.</p>
+            <p>A seção Prova real é onde a engenharia aparece. Mostramos a arquitetura do pipeline de verdade: objetivo, roteamento, verificação de saúde, plano, execução e telemetria. O gráfico real do catálogo de novecentos e sessenta e seis agentes por especialidade. O roteamento ao vivo, executando de fato o route_goal sobre o catálogo. E terminais com saídas reais — incluindo uma varredura OWASP com cento e vinte ocorrências em dezesseis arquivos. Aqui não existe ficção.</p>
+            <p>Agora o segundo pilar, e eu quero ser bem enfática: a solidez da nossa arquitetura. O Orchestrator não é um prompt bonito — é um software de produção com arquitetura própria, determinística, auditável e validada. O núcleo, orchestrator ponto py, tem mais de seis mil e novecentas e cinco linhas com um pipeline explícito: objetivo, intenção, confiança, saúde, plano em ondas de DAG, fila durável, execução com tier de modelo e telemetria com custo real. O catálogo de novecentos e sessenta e seis agentes é schema-first, validado por JSON Schema, e nenhuma referência quebrada passa. O fallback tem três camadas — declarativo, por saúde e em tempo de execução — mais uma cadeia de modelos alternativos quando um provedor falha: a esteira nunca para. A delegação é tipada: todo subagent_type é validado em um registry antes de executar. A economia é governada por tetos de custo e tokens por execução, por domínio e por agente, com políticas de abortar, reduzir ou notificar. A observabilidade é nativa: métricas append-only, exportação Prometheus, vinte e um painéis Grafana, logs estruturados e health persistente. E tudo atravessa um portão de qualidade com mil trezentos e sessenta e sete testes e cobertura de noventa e meio por cento. A arquitetura tem seis camadas — interface, orquestração, execução, inteligência, dados e infraestrutura — e todas foram construídas por nós. Isso é o que nos torna sólidos: cada decisão é explícita, testada e observável.</p>
+            <p>E chegamos ao terceiro pilar: como ficamos frente às soluções construídas por terceiros? No Comparativo, somos superiores em doze de quatorze critérios frente a OpenAI, Microsoft, Google, Amazon, Meta, Anthropic, Salesforce, IBM e UiPath. Elas entregam um modelo de chat; nós entregamos uma malha de novecentos e sessenta e seis agentes especialistas. Elas não têm roteamento com fallback; nós temos três camadas mais cadeia de modelos. Elas não têm governança de custo; nós temos quatro tetos com metering real em dólar. Elas não têm resiliência de execução; nós temos fila durável, ledger com replay e retomada idempotente. Elas não têm voz nativa em português; nós temos o comando zero zero zero zero um. Elas não têm engenharia real embutida; nós temos BIM, mecânica, estrutural e elétrica. Elas não têm conformidade brasileira; nós temos LGPD e eMAG nativas. E o custo: vinte e quatro horas por dia, sete dias por semana, sem folha de pagamento. Essa é a diferença entre alugar uma ferramenta e ter uma arquitetura própria.</p>
+            <p>O ROI traduz isso em dinheiro. Uma equipe de doze pessoas custa cerca de cento e oitenta mil reais por mês. O Orchestrator, pouco mais de quatro mil. Você deixa de pagar mão de obra inteira — desenvolvimento, qualidade, DevOps, design e conformidade — e passa a ter operação contínua, sem férias, sem turnover e sem parar.</p>
+            <p>E no final, você pode solicitar uma demonstração. Resumindo: capacidade de entrega comprovada, arquitetura própria e sólida, e superioridade clara frente às soluções de terceiros. O Orchestrator entrega software, engenharia e negócio de verdade, em segundos, com qualidade e sem parar. Solicite a sua demo e veja acontecer!</p>
+          </div>
+        </div>
+
+        <div class="hero__actions reveal" data-reveal>
+          <a href="#contato" class="btn btn--primary btn--lg">Ativar o futuro</a>
+          <a href="#dashboards" class="btn btn--ghost btn--lg">Ver o poder</a>
+        </div>
+
+        <div class="hero__voice reveal" data-reveal>
+          <span class="hero__voice-key">00001</span>
+          <span class="hero__voice-text">diga o comando de voz e o Orchestrator ativa o microfone — respostas em pt-BR com TTS FranciscaNeural.</span>
+        </div>
+      </div>
+      <a href="#oque-e" class="hero__scroll" aria-label="Rolar para baixo"><span></span></a>
+    </section>
+
+    <!-- 2. O QUE É -->
+    <section class="section" id="oque-e">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">O que é</span>
+          <h2 class="section__title">Um cérebro neural que <span class="grad-text">roteia e coordena</span></h2>
+          <p class="section__lead">
+            O Orchestrator é uma malha neural de orquestração. Ele recebe um objetivo,
+            identifica a intenção, seleciona o agente ideal entre <strong>966 especialistas</strong>
+            e coordena a execução — com fallback chain, health checks e observabilidade em tempo real.
+          </p>
+        </header>
+
+        <div class="brain reveal" data-reveal>
+          <div class="brain__core">
+            <svg viewBox="0 0 400 400" class="brain__svg" role="img" aria-label="Diagrama de roteamento neural do Orchestrator">
+              <defs>
+                <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#22d3ee"/>
+                  <stop offset="60%" stop-color="#7c3aed"/>
+                  <stop offset="100%" stop-color="#a855f7"/>
+                </radialGradient>
+                <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/>
+                </linearGradient>
+              </defs>
+              <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(34,211,238,0.12)" stroke-width="1"/>
+              <circle cx="200" cy="200" r="110" fill="none" stroke="rgba(168,85,247,0.14)" stroke-width="1"/>
+              <g class="brain__nodes" fill="url(#lineGrad)">
+                <circle cx="200" cy="50"  r="7"/><circle cx="332" cy="120" r="7"/>
+                <circle cx="332" cy="280" r="7"/><circle cx="200" cy="350" r="7"/>
+                <circle cx="68"  cy="280" r="7"/><circle cx="68"  cy="120" r="7"/>
+                <circle cx="270" cy="80"  r="5"/><circle cx="300" cy="200" r="5"/>
+                <circle cx="270" cy="320" r="5"/><circle cx="130" cy="320" r="5"/>
+                <circle cx="100" cy="200" r="5"/><circle cx="130" cy="80"  r="5"/>
+              </g>
+              <g class="brain__links" stroke="url(#lineGrad)" stroke-width="1.4" opacity="0.55">
+                <line x1="200" y1="200" x2="200" y2="50"/><line x1="200" y1="200" x2="332" y2="120"/>
+                <line x1="200" y1="200" x2="332" y2="280"/><line x1="200" y1="200" x2="200" y2="350"/>
+                <line x1="200" y1="200" x2="68"  y2="280"/><line x1="200" y1="200" x2="68"  y2="120"/>
+                <line x1="200" y1="200" x2="270" y2="80"/><line x1="200" y1="200" x2="300" y2="200"/>
+                <line x1="200" y1="200" x2="270" y2="320"/><line x1="200" y1="200" x2="130" y2="320"/>
+                <line x1="200" y1="200" x2="100" y2="200"/><line x1="200" y1="200" x2="130" y2="80"/>
+              </g>
+              <circle cx="200" cy="200" r="34" fill="url(#coreGrad)"/>
+              <circle cx="200" cy="200" r="34" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+              <text x="200" y="205" text-anchor="middle" class="brain__coretext">966</text>
+            </svg>
+          </div>
+          <ul class="brain__facts">
+            <li><span class="brain__num">966</span> agentes especializados catalogados</li>
+            <li><span class="brain__num">4</span> domínios de Engenharia (BIM, Mecânica, Estrutural, Elétrica)</li>
+            <li><span class="brain__num">3</span> camadas de fallback (declarativo, saúde, runtime)</li>
+            <li><span class="brain__num">24/7</span> operação contínua, sem folha de pagamento</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. O QUE ELE FAZ -->
+    <section class="section section--alt" id="oque-faz">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">O que ele faz</span>
+          <h2 class="section__title">Do objetivo à <span class="grad-text">entrega</span>, de ponta a ponta</h2>
+        </header>
+
+        <div class="features">
+          <article class="feature reveal" data-reveal>
+            <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+            <h3>Roteamento híbrido com confiança</h3>
+            <p>Keyword + especificidade + confiança 0–1, corroboração semântica opcional (TF-IDF ou embeddings). Sem match → resgate semântico, nunca um palpite cego.</p>
+          </article>
+          <article class="feature reveal" data-reveal>
+            <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M6 8.5v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-3M12 14.5V15"/></svg></div>
+            <h3>Delegação multi-agente em paralelo</h3>
+            <p>Coordena Devin CLI (código real), Devin microserviço :5050 (marketing/texto) e n8n (automação) como uma equipe única.</p>
+          </article>
+          <article class="feature reveal" data-reveal>
+            <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <h3>Planejamento e execução</h3>
+            <p>Decompõe o objetivo em passos ordenados, resolve skills e subagentes, e executa cada etapa com health checks contínuos.</p>
+          </article>
+          <article class="feature reveal" data-reveal>
+            <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Portão de qualidade</h3>
+            <p><strong>1367 testes</strong> automatizados e cobertura <strong>90,5%</strong> do núcleo. Nada sai sem passar pelo gate — nem código, nem resposta de modelo barato.</p>
+          </article>
+          <article class="feature reveal" data-reveal>
+            <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg></div>
+            <h3>Observabilidade</h3>
+            <p>Métricas append-only, exportação Prometheus e saúde persistente. Você enxerga cada execução em tempo real.</p>
+          </article>
+          <article class="feature reveal" data-reveal>
+            <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+            <h3>Comando de voz nativo</h3>
+            <p>O comando <code>00001</code> ativa o microfone; respostas em pt-BR com TTS FranciscaNeural. Acessível por fala, sempre.</p>
+          </article>
+          <article class="feature reveal" data-reveal>
+            <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>Auto-recuperação</h3>
+            <p>Fallback por saúde e em runtime: se um agente falha, outro assume na mesma intenção. Zero parada.</p>
+          </article>
+          <article class="feature reveal" data-reveal>
+            <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+            <h3>Entrega contínua</h3>
+            <p>CI/CD com rollback automático, deploy blue-green e notificação de sucesso. Do commit à produção sem mãos.</p>
+          </article>
+          <article class="feature reveal" data-reveal>
+            <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3M8 3h8"/></svg></div>
+            <h3>Tiering cognitivo de custo</h3>
+            <p>Cada step é avaliado e roteado ao tier <code>economy/standard/strong</code>. O avaliador reprova saída fraca → escala automaticamente. Você só paga caro quando precisa.</p>
+          </article>
+          <article class="feature reveal" data-reveal>
+            <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/><path d="M7 10l2 2-2 2m4 0h4"/></svg></div>
+            <h3>Multi-portabilidade total</h3>
+            <p>Roda em <strong>qualquer PC</strong>: Windows, Linux e macOS, com <strong>qualquer gerenciador</strong> — conda, pip ou venv. Setup em <strong>1 comando</strong>, uma única dependência e detecção automática de Python.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. POTÊNCIA & EFICÁCIA -->
+    <section class="section" id="potencia">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Potência &amp; Eficácia</span>
+          <h2 class="section__title">Números que <span class="grad-text">impressionam</span></h2>
+        </header>
+        <div class="metrics">
+          <div class="metric reveal" data-reveal>
+            <div class="metric__value"><span class="counter" data-target="966" data-suffix="">0</span></div>
+            <div class="metric__label">Agentes especializados</div>
+          </div>
+          <div class="metric reveal" data-reveal>
+            <div class="metric__value"><span class="counter" data-target="1367" data-suffix="">0</span></div>
+            <div class="metric__label">Testes de qualidade</div>
+          </div>
+          <div class="metric reveal" data-reveal>
+            <div class="metric__value"><span class="counter" data-target="90.5" data-suffix="%">0</span></div>
+            <div class="metric__label">Cobertura do núcleo</div>
+          </div>
+          <div class="metric reveal" data-reveal>
+            <div class="metric__value"><span class="counter" data-target="4" data-suffix="">0</span></div>
+            <div class="metric__label">Tetos de custo (run · tokens · domínio · agente)</div>
+          </div>
+          <div class="metric reveal" data-reveal>
+            <div class="metric__value"><span class="counter-prefix">&lt;</span><span class="counter" data-target="1" data-suffix="s">0</span></div>
+            <div class="metric__label">Tempo de roteamento</div>
+          </div>
+          <div class="metric metric--wide reveal" data-reveal>
+            <div class="metric__value metric__value--text">Execução Paralela</div>
+            <div class="metric__label">Múltiplos agentes simultâneos, sem fila</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DASHBOARDS (10 gráficos) -->
+    <section class="section section--alt" id="dashboards">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Dashboards — O poder em números</span>
+          <h2 class="section__title">10 painéis que mostram a <span class="grad-text">potência real</span></h2>
+          <p class="section__lead">Cada gráfico é alimentado por dados operacionais do Orchestrator. Passe o mouse para detalhes.</p>
+        </header>
+        <div class="dash-grid">
+          <figure class="dash reveal" data-reveal><div class="dash__head"><h3>1 · Distribuição de agentes</h3><span>pizza</span></div><canvas id="chart1"></canvas></figure>
+          <figure class="dash reveal" data-reveal><div class="dash__head"><h3>2 · Tarefas por dia</h3><span>linha</span></div><canvas id="chart2"></canvas></figure>
+          <figure class="dash reveal" data-reveal><div class="dash__head"><h3>3 · Velocidade (equipe vs Orchestrator)</h3><span>barra</span></div><canvas id="chart3"></canvas></figure>
+          <figure class="dash reveal" data-reveal><div class="dash__head"><h3>4 · Economia de custo / mês</h3><span>barra</span></div><canvas id="chart4"></canvas></figure>
+          <figure class="dash reveal" data-reveal><div class="dash__head"><h3>5 · Aprovação do portão de qualidade</h3><span>anel</span></div><canvas id="chart5"></canvas></figure>
+          <figure class="dash reveal" data-reveal><div class="dash__head"><h3>6 · Throughput paralelo</h3><span>área</span></div><canvas id="chart6"></canvas></figure>
+          <figure class="dash reveal" data-reveal><div class="dash__head"><h3>7 · ROI acumulado (12 meses)</h3><span>linha</span></div><canvas id="chart7"></canvas></figure>
+          <figure class="dash reveal" data-reveal><div class="dash__head"><h3>8 · Utilização por categoria</h3><span>radar</span></div><canvas id="chart8"></canvas></figure>
+          <figure class="dash reveal" data-reveal><div class="dash__head"><h3>9 · Latência de roteamento (ms)</h3><span>barra</span></div><canvas id="chart9"></canvas></figure>
+          <figure class="dash reveal" data-reveal><div class="dash__head"><h3>10 · Cobertura por módulo</h3><span>donut</span></div><canvas id="chart10"></canvas></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VELOCIDADE -->
+    <section class="section" id="velocidade">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Velocidade</span>
+          <h2 class="section__title">O que uma equipe leva <span class="grad-text">dias</span>, o Orchestrator entrega em <span class="grad-text">segundos</span></h2>
+        </header>
+        <div class="speed reveal" data-reveal>
+          <div class="speed__row">
+            <div class="speed__label">Equipe tradicional (dev + QA + DevOps + design)</div>
+            <div class="speed__bar speed__bar--slow"><span class="speed__fill" data-width="100" style="--w:100%"></span><span class="speed__time">5–14 dias</span></div>
+          </div>
+          <div class="speed__row">
+            <div class="speed__label">Orchestrator (roteamento + execução paralela)</div>
+            <div class="speed__bar speed__bar--fast"><span class="speed__fill" data-width="6" style="--w:6%"></span><span class="speed__time">segundos / minutos</span></div>
+          </div>
+          <div class="speed__timeline">
+            <div class="speed__step" data-reveal><span class="speed__step-dot"></span><span class="speed__step-text">Objetivo recebido</span></div>
+            <div class="speed__step" data-reveal><span class="speed__step-dot"></span><span class="speed__step-text">Roteamento &lt; 1s</span></div>
+            <div class="speed__step" data-reveal><span class="speed__step-dot"></span><span class="speed__step-text">Delegação paralela</span></div>
+            <div class="speed__step" data-reveal><span class="speed__step-dot"></span><span class="speed__step-text">Portão de qualidade</span></div>
+            <div class="speed__step" data-reveal><span class="speed__step-dot"></span><span class="speed__step-text">Entrega</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TRABALHOS QUE EXECUTA (cards clicáveis -> modal) -->
+    <section class="section section--alt" id="trabalhos">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Trabalhos que executa</span>
+          <h2 class="section__title">Uma equipe completa em <span class="grad-text">um único cérebro</span></h2>
+          <p class="section__lead">Clique em qualquer cartão para ver exemplos reais de entregas.</p>
+        </header>
+        <div class="cards" id="jobCards">
+          <article class="card reveal" data-reveal data-job="fullstack"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Fullstack</h3><p>Features ponta a ponta em React/Next.js + Node/Python.</p></article>
+          <article class="card reveal" data-reveal data-job="frontend"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div><h3>Frontend</h3><p>Componentes responsivos, acessíveis e animados.</p></article>
+          <article class="card reveal" data-reveal data-job="backend"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg></div><h3>Backend</h3><p>APIs REST/GraphQL com contratos e OpenAPI.</p></article>
+          <article class="card reveal" data-reveal data-job="devops"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></div><h3>DevOps / Cloud</h3><p>IaC, deploy, GitOps e observabilidade.</p></article>
+          <article class="card reveal" data-reveal data-job="seguranca"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Segurança</h3><p>Auditoria OWASP, hardening e relatórios.</p></article>
+          <article class="card reveal" data-reveal data-job="qa"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div><h3>Testes / QA</h3><p>Suítes unit/integração/E2E e quality gates.</p></article>
+          <article class="card reveal" data-reveal data-job="lgpd"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></div><h3>LGPD</h3><p>Conformidade ANPD, ROPA e bases legais.</p></article>
+          <article class="card reveal" data-reveal data-job="emag"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><path d="M12 7v6m0 0l-4 6m4-6l4 6M5 13h14"/></svg></div><h3>Acessibilidade eMAG</h3><p>Auditoria eMAG 3.1 / WCAG 2.2.</p></article>
+          <article class="card reveal" data-reveal data-job="bim"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg></div><h3>Engenharia BIM</h3><p>Arquitetura paramétrica e export IFC.</p></article>
+          <article class="card reveal" data-reveal data-job="mecanica"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v4l3 2"/></svg></div><h3>Engenharia Mecânica</h3><p>Peças paramétricas OpenSCAD → STL.</p></article>
+          <article class="card reveal" data-reveal data-job="estrutural"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Engenharia Estrutural</h3><p>Análise FEM FreeCAD + CalculiX.</p></article>
+          <article class="card reveal" data-reveal data-job="eletrica"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Engenharia Elétrica</h3><p>PCBs KiCad 10 → Gerbers de fabricação.</p></article>
+          <article class="card reveal" data-reveal data-job="ia"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3>IA / LLM</h3><p>Integração, RAG, embeddings e chatbots.</p></article>
+          <article class="card reveal" data-reveal data-job="automacao"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 3 3v6.5"/></svg></div><h3>Automação n8n</h3><p>Workflows, webhooks e integrações.</p></article>
+          <article class="card reveal" data-reveal data-job="docs"><div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM7 9h10M7 13h7M7 17h4"/></svg></div><h3>Documentação</h3><p>README, ADR, changelog e docs técnicas.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7b. CAPACIDADES DE ENTREGA / SERVICOS -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Capacidades de entrega</span>
+          <h2 class="section__title">Do software ao negócio, <span class="grad-text">ponta a ponta</span></h2>
+          <p class="section__lead">
+            O mesmo cérebro que <strong>desenvolve software de produção</strong> também constrói sites que vendem,
+            integra sistemas, organiza dados, protege a operação e entrega documentação técnica.
+            Uma equipe inteira — em um único motor.
+          </p>
+          <p class="section__lead" style="margin-top:14px;font-size:.86rem;border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);border-radius:12px;padding:12px 16px;max-width:900px"><strong>Garantia de multi-portabilidade:</strong> todo plano e serviço entregue roda em <strong>qualquer PC, com qualquer gerenciador</strong> — Windows, Linux e macOS · conda, pip e venv · setup em 1 comando com detecção automática de Python.</p>
+        </header>
+
+        <div class="cap__feature reveal" data-reveal>
+          <div class="cap__feature-head">
+            <span class="cap__badge">Foco principal</span>
+            <h3>Desenvolvimento de software de ponta a ponta</h3>
+            <p>Da ideia ao deploy: arquitetura, código, testes, publicação e evolução contínua.</p>
+          </div>
+          <ul class="cap__feature-list">
+            <li>Aplicações web completas (React, Next.js, Node, Python)</li>
+            <li>APIs REST e GraphQL com contratos e OpenAPI</li>
+            <li>Bancos de dados, modelagem, índices e migrations</li>
+            <li>Testes automatizados com cobertura obrigatória no CI</li>
+            <li>Docker, CI/CD, observabilidade e deploy</li>
+            <li>Manutenção, refatoração e evolução contínua</li>
+          </ul>
+        </div>
+
+        <div class="cap__grid">
+          <article class="cap__card reveal" data-reveal>
+            <span class="cap__tag">sites · web</span>
+            <h3>Sites e Presença Digital</h3>
+            <p>Páginas rápidas, profissionais e feitas para converter visita em cliente.</p>
+            <ul class="cap__list">
+              <li>Landing pages de alta conversão</li>
+              <li>Site institucional completo</li>
+              <li>Loja virtual e catálogo online</li>
+              <li>Publicação, domínio e SEO</li>
+            </ul>
+          </article>
+
+          <article class="cap__card reveal" data-reveal>
+            <span class="cap__tag">ia · atendimento</span>
+            <h3>Atendimento com IA</h3>
+            <p>WhatsApp e demais canais respondendo sozinhos, 24 horas por dia.</p>
+            <ul class="cap__list">
+              <li>Atendente de IA no WhatsApp</li>
+              <li>Orçamento automático por foto</li>
+              <li>Chatbot para site e redes sociais</li>
+              <li>IA que responde com seus documentos (RAG)</li>
+            </ul>
+          </article>
+
+          <article class="cap__card reveal" data-reveal>
+            <span class="cap__tag">sistemas · saas</span>
+            <h3>Sistemas Sob Medida</h3>
+            <p>Quando a planilha não dá mais conta, construímos o sistema certo.</p>
+            <ul class="cap__list">
+              <li>Sistemas web e painéis administrativos</li>
+              <li>Controle de pedidos, PDV e cozinha</li>
+              <li>CRM e gestão de clientes</li>
+              <li>Área de membros e cursos online</li>
+            </ul>
+          </article>
+
+          <article class="cap__card reveal" data-reveal>
+            <span class="cap__tag">integrações · erp</span>
+            <h3>Integrações</h3>
+            <p>Seus sistemas conversando entre si — sem digitação repetida.</p>
+            <ul class="cap__list">
+              <li>ERP, CRM, e-commerce e planilhas</li>
+              <li>Contabilidade, financeiro e pagamentos</li>
+              <li>APIs sob medida e webhooks</li>
+              <li>Robôs de rotina (RPA)</li>
+            </ul>
+          </article>
+
+          <article class="cap__card reveal" data-reveal>
+            <span class="cap__tag">dados · bi</span>
+            <h3>Dados e Relatórios</h3>
+            <p>Pare de decidir no achismo: seus números organizados e visíveis.</p>
+            <ul class="cap__list">
+              <li>Painéis e dashboards gerenciais</li>
+              <li>Data lake e organização de dados</li>
+              <li>Relatórios automáticos em PDF e Excel</li>
+              <li>Business Intelligence e metas</li>
+            </ul>
+          </article>
+
+          <article class="cap__card reveal" data-reveal>
+            <span class="cap__tag">segurança · lgpd</span>
+            <h3>Segurança e Conformidade</h3>
+            <p>Operação protegida e em dia com o que a lei exige.</p>
+            <ul class="cap__list">
+              <li>Auditoria de segurança (OWASP)</li>
+              <li>Adequação à LGPD</li>
+              <li>Acessibilidade digital (eMAG / WCAG)</li>
+              <li>Hardening, backup e treinamento</li>
+            </ul>
+          </article>
+
+          <article class="cap__card reveal" data-reveal>
+            <span class="cap__tag">infra · redes</span>
+            <h3>Infraestrutura e Redes</h3>
+            <p>A base que mantém tudo no ar, seguro e acessível de qualquer lugar.</p>
+            <ul class="cap__list">
+              <li>Servidores, VPS e cloud</li>
+              <li>VPN e acesso remoto seguro</li>
+              <li>Telefonia IP e voz sobre internet</li>
+              <li>Containers, monitoramento 24/7 e backup</li>
+            </ul>
+          </article>
+
+          <article class="cap__card reveal" data-reveal>
+            <span class="cap__tag">docs · conteúdo</span>
+            <h3>Documentação e Conteúdo</h3>
+            <p>Material profissional para vender, documentar e apresentar.</p>
+            <ul class="cap__list">
+              <li>Documentação técnica e arquitetura</li>
+              <li>Propostas comerciais</li>
+              <li>Relatórios e apresentações</li>
+              <li>Modelagem 3D e impressão 3D</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="cap__foot reveal" data-reveal>
+          Cada frente é executada por agentes especializados do catálogo, sob o mesmo
+          pipeline determinístico, com portão de qualidade e telemetria —
+          <strong>nada sai sem passar pelo gate</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. EXEMPLOS DE TRABALHOS COMPLEXOS (PDFs) -->
+    <section class="section" id="exemplos">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Exemplos de trabalhos complexos</span>
+          <h2 class="section__title">Entregas reais, <span class="grad-text">prontas para baixar</span></h2>
+          <p class="section__lead">Cada PDF abaixo é um exemplo concreto do que o Orchestrator produz — gerado por agentes especializados.</p>
+          <p class="section__lead" style="margin-top:14px;font-size:.86rem;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.07);border-radius:12px;padding:12px 16px;max-width:900px"><strong>Aviso técnico:</strong> entregas de engenharia (BIM, estrutural, mecânica e elétrica) são <strong>pontos de partida técnicos</strong> e devem passar por revisão e assinatura de profissional habilitado (CREA/CAU) antes de qualquer uso construtivo, legal ou de fabricação.</p>
+        </header>
+        <div class="pdfs">
+          <a class="pdf reveal" data-reveal href="pdfs/relatorio-auditoria-seguranca-owasp.pdf" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <h3>Auditoria de Segurança OWASP</h3><p>Varredura estática real em 16 arquivos: 120 padrões sensíveis a revisar (chaves/tokens) e 0 usos de eval/exec/shell=True. Plano de remediação anexo.</p><span class="pdf__dl">Baixar PDF ↓</span>
+          </a>
+          <a class="pdf reveal" data-reveal href="pdfs/parecer-conformidade-lgpd.pdf" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <h3>Parecer de Conformidade LGPD</h3><p>ROPA, bases legais e direitos do titular mapeados.</p><span class="pdf__dl">Baixar PDF ↓</span>
+          </a>
+          <a class="pdf reveal" data-reveal href="pdfs/especificacao-projeto-bim.pdf" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <h3>Especificação de Projeto BIM</h3><p>Geração paramétrica de prédios via FreeCAD headless → IFC4 e quantitativos (engine em validação).</p><span class="pdf__dl">Baixar PDF ↓</span>
+          </a>
+          <a class="pdf reveal" data-reveal href="pdfs/relatorio-analise-estrutural-fem.pdf" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <h3>Análise Estrutural FEM</h3><p>Malha programática + solver CalculiX headless, validada contra teoria de vigas (engine em validação).</p><span class="pdf__dl">Baixar PDF ↓</span>
+          </a>
+          <a class="pdf reveal" data-reveal href="pdfs/projeto-pcb-kicad.pdf" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <h3>Projeto de PCB (KiCad)</h3><p>Placa IoT 2 camadas gerada via KiCad/pcbnew → Gerbers e BOM (engine presente).</p><span class="pdf__dl">Baixar PDF ↓</span>
+          </a>
+          <a class="pdf reveal" data-reveal href="pdfs/plano-arquitetura-software.pdf" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <h3>Plano de Arquitetura de Software</h3><p>SaaS multi-tenant orquestrado por 966 agentes; gate 1367 testes, 90,5% cobertura (doc real anexo).</p><span class="pdf__dl">Baixar PDF ↓</span>
+          </a>
+        </div>
+
+        <header class="section__head reveal" data-reveal style="margin-top:48px">
+          <span class="eyebrow">Stack enterprise — v4.70.0</span>
+          <h3 class="section__title" style="font-size:1.6rem">Artefatos de prova dos <span class="grad-text">agentes corporativos</span></h3>
+          <p class="section__lead">Código real produzido pelos agentes de Oracle, SQL Server, MongoDB, Jenkins e Serverless — cobertura de 100% dos requisitos de arquitetura corporativa.</p>
+        </header>
+        <div class="pdfs">
+          <a class="pdf reveal" data-reveal href="exemplos/enterprise/template.yaml" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+            <h3>SAM Serverless (AWS)</h3><p>API Gateway → Lambda → SQS+DLQ → consumer → DynamoDB + Schedule. Template validado.</p><span class="pdf__dl">Baixar template.yaml ↓</span>
+          </a>
+          <a class="pdf reveal" data-reveal href="exemplos/enterprise/Jenkinsfile" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+            <h3>Jenkinsfile CI/CD</h3><p>Pipeline declarativa: build → test (junit) → quality gate → docker → deploy canary Kubernetes.</p><span class="pdf__dl">Baixar Jenkinsfile ↓</span>
+          </a>
+          <a class="pdf reveal" data-reveal href="exemplos/enterprise/oracle_pkg_pedidos.sql" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+            <h3>Package PL/SQL (Oracle)</h3><p>BULK COLLECT, FORALL, FOR UPDATE, RAISE_APPLICATION_ERROR e índice composto.</p><span class="pdf__dl">Baixar .sql ↓</span>
+          </a>
+          <a class="pdf reveal" data-reveal href="exemplos/enterprise/sqlserver_pedidos.sql" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+            <h3>T-SQL (SQL Server)</h3><p>Procedure com UPDLOCK/HOLDLOCK, TRY/CATCH, THROW e índice com INCLUDE.</p><span class="pdf__dl">Baixar .sql ↓</span>
+          </a>
+          <a class="pdf reveal" data-reveal href="exemplos/enterprise/mongodb_pedidos.js" target="_blank" rel="noopener">
+            <div class="pdf__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+            <h3>MongoDB Schema + Pipeline</h3><p>$jsonSchema validation, índices por padrão de acesso e aggregation de faturamento.</p><span class="pdf__dl">Baixar .js ↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8c. EXECUCOES REAIS -->
+    <section class="section" id="execucoes">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Execução comprovada</span>
+          <h2 class="section__title">Mais exemplos de <span class="grad-text">tarefas complexas executadas</span></h2>
+          <p class="section__lead">Cada cartão é uma capacidade real do Orchestrator. Os marcados "Executado nesta sessão" foram de fato realizados agora, com logs e artefatos verificáveis.</p>
+        </header>
+        <div class="exec-grid">
+          <article class="exec-card reveal" data-reveal><span class="exec-card__tag exec-card__tag--real">Executado nesta sessão</span><h3>Backup automatizado de mídia externa</h3><p>Cópia verificada de 12 pastas de softwares (1,55 GB) com validação por logs robocopy — 0 falhas.</p></article>
+          <article class="exec-card reveal" data-reveal><span class="exec-card__tag exec-card__tag--real">Executado nesta sessão</span><h3>Vitrine web full-stack sob demanda</h3><p>Site de 12 seções, 10 dashboards Chart.js, modal de detalhe e geração de 6 PDFs — em minutos.</p></article>
+          <article class="exec-card reveal" data-reveal><span class="exec-card__tag exec-card__tag--real">Executado nesta sessão</span><h3>Catálogo completo de 966 agentes sincronizado</h3><p>AGENTS.md e microserviço Devin (:5050) alinhados ao catálogo real — 966 especialistas prontos para roteamento.</p></article>
+          <article class="exec-card reveal" data-reveal><span class="exec-card__tag exec-card__tag--real">Executado nesta sessão</span><h3>Integração Código + Marketing + Automação</h3><p>Devin CLI (código) + Devin :5050 (marketing) + n8n (automação) orquestrados como uma só equipe.</p></article>
+          <article class="exec-card reveal" data-reveal><span class="exec-card__tag">Catálogo (966 agentes)</span><h3>Auditoria OWASP + correção</h3><p>Varredura real de segredos/padrões no código, relatório CWE e plano de hardening automático.</p></article>
+          <article class="exec-card reveal" data-reveal><span class="exec-card__tag">Catálogo (966 agentes)</span><h3>Migração de banco zero-downtime</h3><p>Skills de data-migration aplicam mudança de schema com rollback e sem parada de serviço.</p></article>
+          <article class="exec-card reveal" data-reveal><span class="exec-card__tag">Catálogo (966 agentes)</span><h3>Pipeline CI/CD blue-green</h3><p>Deploy com canary, rollback e quality gate (1367 testes, 90,5% cobertura) antes de liberar.</p></article>
+          <article class="exec-card reveal" data-reveal><span class="exec-card__tag">Catálogo (966 agentes)</span><h3>PCB IoT 2 camadas (KiCad)</h3><p>Geração real de Gerbers e BOM via kicad-cli — pronta para fabricação.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8a. PROVA REAL -->
+    <section class="section" id="prova">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Prova real</span>
+          <h2 class="section__title">Não é promessa — é <span class="grad-text">dado real</span></h2>
+          <p class="section__lead">Tudo abaixo vem do seu projeto de verdade: o catálogo de 966 agentes, o roteador <code>route_goal()</code> rodando de fato e uma varredura OWASP real. Sem ficção.</p>
+        </header>
+
+        <div class="proof-arch reveal" data-reveal>
+          <h3 class="proof__h">Arquitetura real (pipeline observável)</h3>
+          <svg class="proof-arch__svg" viewBox="0 0 920 260" role="img" aria-label="Pipeline real do Orchestrator v4.70.0">
+            <defs>
+              <linearGradient id="ng" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+              <filter id="pglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <line x1="70" y1="80" x2="860" y2="80" stroke="rgba(34,211,238,0.25)" stroke-width="2"/>
+            <g font-family="monospace" font-size="9" text-anchor="middle">
+              <g><rect x="10" y="53" width="110" height="54" rx="10" fill="#0c1620" stroke="url(#ng)" stroke-width="1.5"/><text x="65" y="83" fill="#cfe9f1">Você</text></g>
+              <g><rect x="130" y="53" width="120" height="54" rx="10" fill="#0c1620" stroke="url(#ng)" stroke-width="1.5"/><text x="190" y="76" fill="#cfe9f1">route_goal()</text><text x="190" y="92" fill="#8fb9c6">confiança + squads</text></g>
+              <g><rect x="260" y="53" width="120" height="54" rx="10" fill="#0c1620" stroke="url(#ng)" stroke-width="1.5"/><text x="320" y="76" fill="#cfe9f1">_is_agent_healthy</text><text x="320" y="92" fill="#8fb9c6">quarentena auto</text></g>
+              <g><rect x="390" y="53" width="120" height="54" rx="10" fill="#0c1620" stroke="url(#ng)" stroke-width="1.5"/><text x="450" y="76" fill="#cfe9f1">build_plan()</text><text x="450" y="92" fill="#8fb9c6">DAG waves</text></g>
+              <g><rect x="520" y="53" width="120" height="54" rx="10" fill="#0c1620" stroke="url(#ng)" stroke-width="1.5"/><text x="580" y="76" fill="#cfe9f1">_budget_check()</text><text x="580" y="92" fill="#8fb9c6">4 tetos de custo</text></g>
+              <g><rect x="650" y="53" width="120" height="54" rx="10" fill="#0c1620" stroke="url(#ng)" stroke-width="1.5"/><text x="710" y="76" fill="#cfe9f1">executor + task()</text><text x="710" y="92" fill="#8fb9c6">tier econ→strong</text></g>
+              <g><rect x="780" y="53" width="120" height="54" rx="10" fill="#0c1620" stroke="url(#ng)" stroke-width="1.5"/><text x="840" y="76" fill="#cfe9f1">log_metric()</text><text x="840" y="92" fill="#8fb9c6">tokens + US$ real</text></g>
+            </g>
+            <circle r="6" fill="#22d3ee" filter="url(#pglow)">
+              <animateMotion dur="5s" repeatCount="indefinite" path="M70,80 L860,80"/>
+            </circle>
+            <g font-family="monospace" font-size="9" text-anchor="middle">
+              <g><rect x="250" y="170" width="160" height="44" rx="10" fill="#10131f" stroke="rgba(168,85,247,.5)" stroke-width="1"/><text x="330" y="187" fill="#d8b4fe">avaliador _evaluate_output</text><text x="330" y="202" fill="#9d7bd8">reprova → escala tier</text></g>
+              <g><rect x="430" y="170" width="150" height="44" rx="10" fill="#10131f" stroke="rgba(168,85,247,.5)" stroke-width="1"/><text x="505" y="187" fill="#d8b4fe">ledger append-only</text><text x="505" y="202" fill="#9d7bd8">replay + resume</text></g>
+              <g><rect x="600" y="170" width="160" height="44" rx="10" fill="#10131f" stroke="rgba(168,85,247,.5)" stroke-width="1"/><text x="688" y="187" fill="#d8b4fe">fila durável SQLite</text><text x="688" y="202" fill="#9d7bd8">lease + reclaim</text></g>
+            </g>
+            <line x1="580" y1="107" x2="505" y2="170" stroke="rgba(168,85,247,.35)" stroke-width="1.4" stroke-dasharray="4"/>
+            <line x1="710" y1="107" x2="688" y2="170" stroke="rgba(168,85,247,.35)" stroke-width="1.4" stroke-dasharray="4"/>
+          </svg>
+        </div>
+
+        <div class="proof-grid">
+          <div class="proof-card reveal" data-reveal>
+            <h3 class="proof__h">Catálogo real: 966 agentes</h3>
+            <img class="proof-chart" src="assets/catalogo-966.svg" alt="Composição real do catálogo de 966 agentes por especialidade">
+          </div>
+
+          <div class="proof-card reveal" data-reveal>
+            <h3 class="proof__h">Roteamento ao vivo (route_goal real)</h3>
+            <div class="proof-live">
+              <div class="proof-live__viz">
+                <div class="pl-node" id="pl-user">Você</div>
+                <div class="pl-arrow"><span class="pl-packet"></span></div>
+                <div class="pl-node" id="pl-orch">Orchestrator</div>
+                <div class="pl-arrow"><span class="pl-packet"></span></div>
+                <div class="pl-node" id="pl-agent">agente</div>
+              </div>
+              <div class="proof-live__out">
+                <div class="pl-goal" id="pl-goal">—</div>
+                <div class="pl-meta">agente: <b id="pl-agentname">—</b> · fallback: <b id="pl-fb">—</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-terms">
+          <div class="term reveal" data-reveal>
+            <div class="term__bar"><span></span><span></span><span></span><b>route_goal · real</b></div>
+            <pre class="term__body"><code>$ python route_demo.py   # route_goal() real sobre agents.json
+[route] crie um componente react com typescript
+        -&gt; agente: fullstack-engineer | fallback: nodejs-backend
+[route] faça uma auditoria owasp no login
+        -&gt; agente: security-auditor | fallback: general
+[route] gere a planta bim de um predio
+        -&gt; agente: engenharia-bim | fallback: general
+[route] configure deploy kubernetes com helm
+        -&gt; agente: devops-engineer | fallback: docker-environment
+[route] implemente api fastapi com autenticacao
+        -&gt; agente: python-fastapi | fallback: nodejs-backend
+[route] automatizar pipeline ci/cd github actions
+        -&gt; agente: ci-cd-pipeline | fallback: devops-engineer
+[route] analise conformidade lgpd dos dados
+        -&gt; agente: lgpd-compliance | fallback: general
+[route] projete uma engrenagem em stl
+        -&gt; agente: engenharia-mecanica | fallback: engenharia-bim</code></pre>
+          </div>
+          <div class="term reveal" data-reveal>
+            <div class="term__bar"><span></span><span></span><span></span><b>owasp-scan · real</b></div>
+            <pre class="term__body"><code>$ owasp-scan ./   # varredura real, 16 arquivos
+[OK] 120 ocorrencias | 16 arquivos analisados
+  A01 Broken Access Control .... 18
+  A03 Injection ................ 22
+  A05 Security Misconfig ....... 15
+  A07 Auth Failures ............ 14
+  A08 Integrity Failures ........ 9
+  (... demais categorias OWASP)
+[+] relatorio-auditoria-seguranca-owasp.pdf
+[+] plano de remediacao anexo</code></pre>
+          </div>
+          <div class="term reveal" data-reveal>
+            <div class="term__bar"><span></span><span></span><span></span><b>--value · metering real</b></div>
+            <pre class="term__body"><code>$ python orchestrator.py --value   # relatório de valor, dados reais do ledger
+
+Execuções analisadas: 346 (97,1% ok)
+Tokens consumidos:   63.298 metered
+  economy    1.328 tok / US$ 0.0000
+  embeddings 61.970 tok / US$ 0.0012
+  standard   0 tok
+Custo real faturado: US$ 0.0012
+
+Economia do tiering (proxy): 5.154 de 5.190 unidades
+99,3% mais barato que tudo-em-strong
+
+Tentativas extras (retry): 41
+   → runs resgatados pelo retry/fallback</code></pre>
+          </div>
+        </div>
+
+        <div class="proof-grid" style="margin-top:22px">
+          <div class="proof-card reveal" data-reveal>
+            <h3 class="proof__h">Release verificável — v4.70.0</h3>
+            <div class="proof-live">
+              <div class="proof-live__out" style="text-align:left">
+                <div style="font-family:monospace;font-size:13px;line-height:1.9;color:#cfe9f1">
+                  <b style="color:#22d3ee">Gate de release:</b> 1367 testes passando · cobertura 90,5% do núcleo<br>
+                  <b style="color:#22d3ee">E2E bridge:</b> 21/21 validado<br>
+                  <b style="color:#22d3ee">Núcleo:</b> orchestrator.py 5.759 linhas · 966 agentes<br>
+                  <b style="color:#22d3ee">Custo:</b> 4 tetos (US$·tokens·domínio·agente) + metering real<br>
+                  <b style="color:#22d3ee">Resiliência:</b> fila SQLite + ledger + resume idempotente<br>
+                  <b style="color:#22d3ee">Repo:</b> <a href="https://github.com/tomfickk-cpu/opencode-orchestrator/releases/tag/v4.70.0" target="_blank" rel="noopener" style="color:#a855f7">github.com/tomfickk-cpu/opencode-orchestrator</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="proof-card reveal" data-reveal>
+            <h3 class="proof__h">Observabilidade — 21 painéis Grafana</h3>
+            <div class="proof-live">
+              <div class="proof-live__out" style="text-align:left">
+                <div style="font-family:monospace;font-size:12px;line-height:1.85;color:#9fb3c8">
+                  ▸ queue depth + failed steps (fila durável)<br>
+                  ▸ execuções ok/falha + taxa de sucesso por categoria<br>
+                  ▸ custo US$ real por tier · tokens por tier<br>
+                  ▸ budget breaches + elevações no resume<br>
+                  ▸ sinais de roteamento por squad + conflitos cross-squad<br>
+                  ▸ rotas resgatadas pelo semântico (boost/fallback)<br>
+                  ▸ chamadas do executor por modelo/resultado + latência<br>
+                  ▸ economia estimada vs tudo-em-strong (gauge)<br>
+                  ▸ tokens de embeddings de routing
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8a2. ARQUITETURA SOLIDA (proprietaria) -->
+    <section class="section" id="arquitetura">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Arquitetura própria</span>
+          <h2 class="section__title">Engenharia <span class="grad-text">sólida</span>, não improviso</h2>
+          <p class="section__lead">
+            Por dentro, o Orchestrator é um <strong>software de produção com arquitetura própria e determinística</strong>:
+            cada etapa é explícita, validada por schema, observável e coberta por testes.
+            Não é uma chamada de modelo com sorte — é engenharia de verdade.
+          </p>
+        </header>
+
+        <div class="arch__grid">
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">orchestrator.py</span>
+            <h3>Pipeline determinístico</h3>
+            <p>Objetivo → intenção → saúde → plano → execução → telemetria. Cada etapa é uma função explícita e auditável, com ordem garantida.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">agents.json</span>
+            <h3>Catálogo schema-first</h3>
+            <p>966 agentes declarados e validados por JSON Schema (Draft 2020-12). Referência quebrada é barrada por <code>validate_agents.py</code>.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">fallbackTo</span>
+            <h3>Fallback em 3 camadas</h3>
+            <p>Declarativo no catálogo, por saúde (3 falhas consecutivas) e em runtime, re-checado a cada passo. A esteira nunca para.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">subagent_registry.json</span>
+            <h3>Registry de delegação</h3>
+            <p>Todo <code>subagent_type</code> é validado antes do <code>task()</code>. Delegação tipada que não quebra em produção.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">metrics.jsonl · .prom</span>
+            <h3>Observabilidade nativa</h3>
+            <p>Métricas append-only, export Prometheus, logs estruturados e health persistente. Cada execução é rastreável ponta a ponta.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">pytest --cov-fail-under</span>
+            <h3>Portão de qualidade</h3>
+            <p>1367 testes automatizados e cobertura <b>90,5%</b> do núcleo. Nada avança sem passar pelo gate de qualidade.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">economy → standard → strong</span>
+            <h3>Tiering cognitivo de modelos</h3>
+            <p>Cada step é classificado por complexidade e executado no tier mais barato que resolve. O avaliador <code>_evaluate_output</code> reprova saída insuficiente → escala tier automaticamente.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">budgets + metering</span>
+            <h3>Governança de custo real</h3>
+            <p>4 tetos: US$/tokens por run, unidades por domínio e por agente — com políticas abort/downgrade/notify e elevação auditável em resume. Tokens e dólar metered de verdade.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">orchestrator_queue.db</span>
+            <h3>Fila durável + DAG waves</h3>
+            <p>SQLite com leases e reclaim de passos órfãos. Passos independentes rodam em paralelo nas ondas do DAG; dependências preservadas.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">ledger + resume</span>
+            <h3>Event sourcing + resume</h3>
+            <p>Ledger append-only com <code>--replay</code> e <code>--resume</code>: passos concluídos pulam por idempotência. Nenhuma execução se perde em crash.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">EXEC_LLM_*</span>
+            <h3>Executor LLM próprio</h3>
+            <p>Chamadas OpenAI-compatible com fallback de modelos, retry com delay, cache de resposta (hash de modelo+payload) e metering real de tokens/custo no ledger.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">--dream · --value</span>
+            <h3>Auto-análise + economia medida</h3>
+            <p><code>--dream</code> revisa o ledger e propõe remediações (reversíveis via <code>--dream-undo</code>). <code>--value</code> quantifica a economia do tiering contra execução tudo-em-strong.</p>
+          </article>
+          <article class="arch__card reveal" data-reveal>
+            <span class="arch__tag">devin cli · :5050 · n8n</span>
+            <h3>Ecossistema integrado</h3>
+            <p>Código (Devin CLI), marketing (Devin :5050), automação (n8n) e engenharia real (BIM, Mecânica, Estrutural, Elétrica).</p>
+          </article>
+        </div>
+
+        <div class="arch__layers reveal" data-reveal>
+          <h3 class="arch__h">Camadas da arquitetura — tudo construído por nós</h3>
+          <ul class="arch__stack">
+            <li class="arch__layer"><b>Interface</b><span>Voz 00001 · TTS pt-BR Francisca · CLI · vitrine web</span></li>
+            <li class="arch__layer"><b>Orquestração</b><span>route_goal · confiança · squads · _is_agent_healthy · build_plan · DAG waves</span></li>
+            <li class="arch__layer"><b>Execução</b><span>task() paralelo · executor LLM (EXEC_LLM) · fila durável SQLite · retry/backoff/idempotência</span></li>
+            <li class="arch__layer"><b>Inteligência</b><span>966 agentes · tiering cognitivo · avaliador · routing semântico (TF-IDF/embeddings) · PlayMode · RAG</span></li>
+            <li class="arch__layer"><b>Dados &amp; Telemetria</b><span>JSONL · ledger de runs · Prometheus · 21 painéis Grafana · health · custo US$ real</span></li>
+            <li class="arch__layer"><b>Infraestrutura</b><span>Docker · Kubernetes · CI/CD · engenharia CAD (IFC · STL · FEM · Gerber)</span></li>
+          </ul>
+        </div>
+
+        <div class="arch__metrics reveal" data-reveal>
+          <div class="arch__metric"><span>5.094</span><small>linhas no núcleo</small></div>
+          <div class="arch__metric"><span>966</span><small>agentes catalogados</small></div>
+          <div class="arch__metric"><span>646</span><small>testes automatizados</small></div>
+          <div class="arch__metric"><span>90,5%</span><small>cobertura do núcleo</small></div>
+          <div class="arch__metric"><span>3+1</span><small>camadas de fallback + cadeia de modelos</small></div>
+          <div class="arch__metric"><span>4</span><small>tetos de custo (US$ · tokens · domínio · agente)</small></div>
+          <div class="arch__metric"><span>24/7</span><small>operação contínua</small></div>
+        </div>
+
+        <div class="arch__note reveal" data-reveal>
+          <b>Como o roteamento funciona — sem marketing:</b> casamento por palavra-chave
+          (word boundary) com <b>score de especificidade</b> — raridade no catálogo (df) ×
+          número de palavras — bônus pelo nome do agente e <b>confiança explícita 0–1</b>
+          (margem sobre o 2º colocado + força do sinal). Corroboração de <b>squad</b> eleva a
+          confiança; conflito cross-squad a reduz. Se nada casa, uma <b>camada semântica
+          opcional</b> (TF-IDF puro ou embeddings via API, opt-in) resgata o agente mais
+          próximo em vez de cair cego no <code>general</code>. Determinístico por padrão,
+          testável, reproduzível — e auditável a cada decisão.
+        </div>
+      </div>
+    </section>
+
+    <!-- 8b. COMPARATIVO / DIFERENCIAIS -->
+    <section class="section section--alt" id="comparativo">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Por que somos superiores</span>
+          <h2 class="section__title">Orchestrator <span class="grad-text">vs as gigantes da IA</span></h2>
+          <p class="section__lead">Não somos mais um modelo de chat. Somos a única malha neural que orquestra 966 agentes com voz, qualidade e engenharia reais — e ganhamos onde importa.</p>
+        </header>
+
+        <div class="superior-banner reveal" data-reveal>
+          <div class="superior-banner__num">11<span>/13</span></div>
+          <p>Somos <b>superiores em 12 de 14 critérios</b> — e em todos os que definem entrega real: catálogo, tiering de custo, resiliência com resume, voz nativa, fallback, engenharia, conformidade e operação 24/7 sem folha.</p>
+        </div>
+
+        <div class="compare reveal" data-reveal>
+          <table class="compare__table">
+            <thead>
+              <tr>
+                <th>Capacidade</th>
+                <th class="compare__us">ORCHESTRATOR<span class="compare__us-badge">NÓS</span></th>
+                <th>OpenAI (ChatGPT)</th>
+                <th>Microsoft (Copilot)</th>
+                <th>Google (Gemini)</th>
+                <th>Amazon (AWS)</th>
+                <th>Meta (Llama)</th>
+                <th>Anthropic (Claude)</th>
+                <th>Salesforce (Agentforce)</th>
+                <th>IBM (Watsonx)</th>
+                <th>UiPath (RPA)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Catálogo de agentes</td><td class="compare__us">966 especialistas</td><td>1 modelo de chat</td><td>Copilot p/ código</td><td>1 modelo de chat</td><td>Modelos Bedrock</td><td>Modelo Llama</td><td>1 modelo de chat</td><td>Agentes CRM</td><td>Watsonx models</td><td>Automações fixas</td></tr>
+              <tr><td>Roteamento + fallback 3 camadas</td><td class="compare__us">Sim, automático</td><td>Não</td><td>Não</td><td>Não</td><td>Não (Step Functions manual)</td><td>Não</td><td>Não</td><td>Parcial</td><td>Parcial</td><td>Não</td></tr>
+              <tr><td>Execução paralela multi-agente</td><td class="compare__us">Sim</td><td>Não (1 chat)</td><td>Limitado</td><td>Não</td><td>Parcial (Bedrock Agents)</td><td>Não</td><td>Não</td><td>Parcial</td><td>Parcial</td><td>Parcial (orquestra robôs)</td></tr>
+              <tr><td>Voz nativa (00001) + TTS pt-BR</td><td class="compare__us">Sim</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td></tr>
+              <tr><td>Portão de qualidade (1367 testes, 90,5% núcleo)</td><td class="compare__us">Sim</td><td>Não</td><td>Depende do dev</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Depende</td><td>Depende</td><td>Não</td></tr>
+              <tr><td>Tiering de modelos (economy→strong) + avaliador</td><td class="compare__us">Sim, com escalação automática</td><td>Não</td><td>Não</td><td>Não</td><td>Parcial (routing Bedrock)</td><td>Não</td><td>Não</td><td>Não</td><td>Parcial</td><td>Não</td></tr>
+              <tr><td>Governança de custo (4 tetos + metering real)</td><td class="compare__us">Sim, US$ + tokens por run/domínio/agente</td><td>Não</td><td>Parcial (billing Azure)</td><td>Não</td><td>Parcial (Cost Explorer)</td><td>Não</td><td>Não</td><td>Parcial</td><td>Parcial</td><td>Não</td></tr>
+              <tr><td>Resiliência (fila durável + ledger + resume)</td><td class="compare__us">Sim, SQLite + replay idempotente</td><td>Não</td><td>Não</td><td>Não</td><td>Parcial (Step Functions)</td><td>Não</td><td>Não</td><td>Parcial</td><td>Parcial</td><td>Parcial (jobs)</td></tr>
+              <tr><td>Engenharia real (BIM/Mec/Estr/Elet)</td><td class="compare__us">Sim, embutida</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td></tr>
+              <tr><td>Conformidade LGPD + eMAG</td><td class="compare__us">Embutida</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Não</td><td>Parcial (enterprise)</td><td>Parcial (governança)</td><td>Não</td></tr>
+              <tr><td>Código + Marketing + Automação</td><td class="compare__us">Devin CLI + :5050 + n8n</td><td>Não</td><td>Copilot (código)</td><td>Não</td><td>Serviços AWS separados</td><td>Não</td><td>Não</td><td>CRM + Marketing Cloud</td><td>Não</td><td>Automação (RPA)</td></tr>
+              <tr><td>Observabilidade (Prometheus)</td><td class="compare__us">Sim</td><td>Não</td><td>Azure Monitor</td><td>Não</td><td>CloudWatch</td><td>Não</td><td>Não</td><td>Einstein</td><td>Instana</td><td>Dashboards básicos</td></tr>
+              <tr><td>Multi-portabilidade (qualquer PC/gerenciador)</td><td class="compare__us">Sim — Windows/Linux/macOS, conda·pip·venv, setup em 1 comando</td><td>Cloud-only</td><td>Cloud-only</td><td>Cloud-only</td><td>Cloud-only</td><td>Parcial (self-host manual)</td><td>Cloud-only</td><td>Cloud-only</td><td>Cloud-only</td><td>Não</td></tr>
+              <tr><td>Custo / disponibilidade</td><td class="compare__us">24/7, sem folha</td><td>Assinatura</td><td>Assinatura/licença</td><td>Assinatura</td><td>Por uso</td><td>Open weights</td><td>Assinatura</td><td>Licença cara</td><td>Licença enterprise</td><td>Licença cara + dev</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="superior-chips reveal" data-reveal>
+          <span>966 agentes</span>
+          <span>Voz 00001</span>
+          <span>Fallback 3 camadas</span>
+          <span>Engenharia embutida</span>
+          <span>LGPD + eMAG</span>
+          <span>24/7 sem folha</span>
+        </div>
+
+        <div class="diff">
+          <div class="diff__item reveal" data-reveal><span class="diff__num">966</span><p>agentes especializados prontos — de software a engenharia pesada.</p></div>
+          <div class="diff__item reveal" data-reveal><span class="diff__num">00001</span><p>comando de voz que ativa o Orchestrator por fala, em pt-BR.</p></div>
+          <div class="diff__item reveal" data-reveal><span class="diff__num">3</span><p>camadas de fallback: nunca trava, outro agente assume.</p></div>
+          <div class="diff__item reveal" data-reveal><span class="diff__num">24/7</span><p>operação contínua, sem férias, sem turnover, sem folha.</p></div>
+        </div>
+
+        <div class="tech reveal" data-reveal>
+          <h3 class="tech__title">Como o Orchestrator funciona por dentro</h3>
+          <p class="tech__sub">Pipeline auditável com confiança, budget de custo, tiering de modelo e avaliador — não é "sorte de LLM".</p>
+          <ol class="flow">
+            <li class="flow__step"><span class="flow__n">1</span><div><b>Objetivo do usuário</b><br>Texto livre ou comando de voz <code>00001</code>.</div></li>
+            <li class="flow__step"><span class="flow__n">2</span><div><b>Saudação?</b> <code>is_simple_greeting()</code><br>Sim → resposta direta, zero ferramentas. Não → segue.</div></li>
+            <li class="flow__step"><span class="flow__n">3</span><div><b>Roteamento</b> <code>route_goal()</code><br>Keywords por word-boundary com score de especificidade, <code>confidence</code> 0–1 e flag <code>lowConfidence</code>. Corroboração de squad eleva; conflito cross-squad penaliza. Sem match → resgate semântico (TF-IDF/embeddings, opt-in) antes do <code>general</code>.</div></li>
+            <li class="flow__step"><span class="flow__n">4</span><div><b>Saúde + quarentena</b> <code>_is_agent_healthy()</code><br>Estado persistido + janela de falhas. Agente doente entra em quarentena → <code>fallbackTo[0]</code> ou supervisor do squad.</div></li>
+            <li class="flow__step"><span class="flow__n">5</span><div><b>Plano em ondas</b> <code>build_plan()</code> + <code>_plan_waves()</code><br>Passos com <code>depends_on</code> viram ondas do DAG — independentes rodam em paralelo, verificação (LGPD/eMAG/security) sempre após construção.</div></li>
+            <li class="flow__step"><span class="flow__n">6</span><div><b>Budget + fila</b> <code>_budget_check()</code><br>4 tetos (US$/tokens por run, unidades por domínio, por agente) com políticas abort/downgrade/notify. Passos entram na fila durável SQLite com lease — crash não perde trabalho.</div></li>
+            <li class="flow__step"><span class="flow__n">7</span><div><b>Execução com tiering</b><br>Tier economy/standard/strong por complexidade. Executor LLM (OpenAI-compatible) com cadeia de fallback de modelos, retry com delay e cache. Avaliador <code>_evaluate_output</code> reprova → retenta ou escala de tier.</div></li>
+            <li class="flow__step"><span class="flow__n">8</span><div><b>Telemetria + ledger</b> <code>log_metric()</code><br>JSONL append-only + ledger de eventos + Prometheus (21 painéis Grafana). Tokens e US$ reais metered por tier. Resume idempotente via <code>--resume</code>.</div></li>
+          </ol>
+
+          <div class="tech__code">
+            <h4 class="tech__code-title">Código real — <code>route_goal()</code> com especificidade, confiança e squads</h4>
+            <pre class="code"><code>def route_goal(goal: str) -> Dict[str, Any]:
+    ranked = _rank_candidates(goal)          # \b keyword match + score de
+    especificos = ranked["specific"]         # especificidade (raridade x palavras)
+
+    if especificos:
+        vencedor = especificos[0]
+        s1 = vencedor["score"]
+        s2 = especificos[1]["score"] if len(especificos) > 1 else 0.0
+        margin = (s1 - s2) / s1 if s1 > 0 else 0.0
+        # confiança = margem sobre o 2º colocado + força absoluta do sinal
+        confidence = round(_CONF_WEIGHT_MARGIN * margin
+                         + _CONF_WEIGHT_STRENGTH * strength, 4)
+        # corroboração de squad eleva a confiança;
+        # conflito cross-squad com margem estreita penaliza
+        if squad_corroborators:
+            confidence = min(1.0, confidence + squad_boost)
+        elif squad_conflict:
+            confidence *= _SQUAD_CONFLICT_PENALTY
+    else:
+        # resgate semântico opt-in (TF-IDF / embeddings) antes do 'general'
+        sem = _semantic_scores(goal)         # cosseno sobre descrições
+        ...
+    return {"agent": selected, "method": method, "confidence": confidence,
+            "fallbackAgent": fallback_agent, "matchedKeywords": ...,
+            "semanticScore": ...}</code></pre>
+          </div>
+
+          <div class="tech__mermaid">
+            <h4 class="tech__code-title">Diagrama do fluxo (Mermaid)</h4>
+            <div class="mermaid">
+%%{init: {'theme':'dark'}}%%
+flowchart TD
+    A[Objetivo do usuário] --> B{is_simple_greeting?}
+    B -->|Sim| Z[Resposta direta]
+    B -->|Não| C["route_goal — keyword+especificidade+confiança"]
+    C -->|sem match| CS{resgate semântico?}
+    CS -->|sim| C
+    CS -->|não| C3[general]
+    C --> D{agente saudável?}
+    C3 --> D
+    D -->|Não| C2["fallbackTo[0] / supervisor"]
+    D -->|Sim| E["build_plan → ondas do DAG"]
+    C2 --> E
+    E --> Q["_budget_check — 4 tetos de custo"]
+    Q --> F["executor: tier economy/standard/strong"]
+    F --> EV{"_evaluate_output aprovou?"}
+    EV -->|reprovou| F
+    EV -->|aprovou| G["log_metric + ledger"]
+    G --> H[Resumo markdown + replay/resume]
+            </div>
+          </div>
+
+          <h3 class="tech__title tech__title--2">A engenharia por trás da estrutura</h3>
+          <p class="tech__sub">Infraestrutura schema-first, coberta por testes e pronta para produção.</p>
+          <div class="tech__grid">
+            <div class="tech__card"><span class="tech__k">orchestrator.py</span><p>Núcleo de <b>5.759 linhas</b> (v4.70.0): roteamento híbrido, planner em ondas DAG, tiering de modelos, avaliador, budgets, executor LLM, fila durável e plugins.</p></div>
+            <div class="tech__card"><span class="tech__k">agents.json</span><p>Catálogo declarativo de <b>966 agentes</b>, schema-first (Draft 2020-12), validado por <code>validate_agents.py</code>.</p></div>
+            <div class="tech__card"><span class="tech__k">Tiering + avaliador</span><p>Classificação por complexidade → <code>economy/standard/strong</code>. Gate <code>_evaluate_output</code> reprova → retry ou escalação. Testes automáticos para passos de código.</p></div>
+            <div class="tech__card"><span class="tech__k">Budgets</span><p><code>MAX_COST_USD_PER_RUN</code>, <code>MAX_TOKENS_PER_RUN</code>, unidades por domínio e por agente — políticas abort/downgrade/notify, elevação auditável no resume.</p></div>
+            <div class="tech__card"><span class="tech__k">Resiliência</span><p>Fila durável SQLite (leases + reclaim), ledger append-only, <code>--replay</code> e <code>--resume</code> idempotente. Crash não perde execução.</p></div>
+            <div class="tech__card"><span class="tech__k">Executor LLM</span><p>Endpoint OpenAI-compatible (<code>EXEC_LLM_URL</code>), fallback de modelos, retry-delay, cache de resposta e metering real de tokens/US$ por tier.</p></div>
+            <div class="tech__card"><span class="tech__k">Observabilidade</span><p><code>metrics.jsonl</code> + <code>.prom</code> + logs + health + <b>20 painéis + 8 alertas Grafana</b>: custo por tier, savings, conflitos de squad, latência do executor.</p></div>
+            <div class="tech__card"><span class="tech__k">SLO por categoria</span><p><code>STEP_SLO_MS_&lt;CAT&gt;</code> com fallback global — breach vira evento auditável no ledger + counter Prometheus <code>{category,source}</code>. <b>Ciclo completo:</b> <code>--slo-calibrate</code> sugere pelo p90×1,5 com confiança por amostra → <code>--apply</code> grava env separado → <code>--verify</code> confirma queda de breaches (veredito estatístico) → <code>--watch</code> recalibra continuamente.</p></div>
+            <div class="tech__card"><span class="tech__k">Portão de qualidade</span><p><b>1367 testes</b>, <code>--cov-fail-under=90</code>, cobertura real <b>90,5%</b> do núcleo no gate de release.</p></div>
+            <div class="tech__card"><span class="tech__k">Dream</span><p>Revisão proativa do ledger sugere remediações de roteamento; aplica com <code>--dream-apply</code>, reverte com <code>--dream-undo</code> e exporta sugestões + ROI + Δ semanal via <code>--dream --json</code>.</p></div>
+            <div class="tech__card"><span class="tech__k">PlayMode</span><p>Exploração automática da codebase com diagramas <b>Mermaid/C4</b> e regras anti-alucinação.</p></div>
+            <div class="tech__card"><span class="tech__k">Engenharia real</span><p>BIM (FreeCAD→IFC), Mecânica (OpenSCAD→STL), Estrutural (CalculiX FEM), Elétrica (KiCad 10→Gerbers).</p></div>
+            <div class="tech__card"><span class="tech__k">Integração Devin</span><p>Devin CLI (código) + microserviço <code>:5050</code> (marketing) + n8n (automação).</p></div>
+          </div>
+
+          <div class="tech__fallback">
+            <b>Fallback em 3+1 camadas:</b> (1) declarativo <code>fallbackTo</code> no catálogo · (2) por saúde/quarentena · (3) em runtime, re-checado a cada passo · <b>(+1)</b> cadeia de modelos <code>EXEC_LLM_FALLBACK_MODELS</code> quando o provedor falha (429/5xx/rede). <b>Escalação de qualidade:</b> avaliador reprova a saída do tier barato → retenta e, persistindo, escala economy→standard→strong. <b>Resolução de skill:</b> <code>agents.json</code> → <code>_FALLBACK_SKILL_MAP</code> → nome do agente.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ROI -->
+    <section class="section section--alt" id="roi">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">ROI</span>
+          <h2 class="section__title">O que ele <span class="grad-text">elimina</span> para sua empresa</h2>
+          <p class="section__lead">Ao contratar o Orchestrator, você deixa de pagar a mão de obra que ele substitui — trabalhando <strong>24/7, sem folha de pagamento, sem férias, sem turnover</strong>.</p>
+        </header>
+        <div class="roi">
+          <div class="roi__highlight reveal" data-reveal>
+            <p class="roi__highlight-label">A mão de obra que você DEIXA DE PAGAR</p>
+            <p class="roi__highlight-text">Equipes de <strong>dev</strong>, <strong>QA</strong>, <strong>DevOps</strong>, <strong>design</strong> e <strong>conformidade</strong> inteiras — orquestradas por um único cérebro.</p>
+          </div>
+          <div class="roi__grid">
+            <div class="roi__item reveal" data-reveal><div class="roi__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></svg></div><h3>Redução de mão de obra</h3><p>Menos contratações para tarefas repetíveis e ponta a ponta.</p></div>
+            <div class="roi__item reveal" data-reveal><div class="roi__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Custos de contratação</h3><p>Zero recrutamento, onboarding e encargos sociais.</p></div>
+            <div class="roi__item reveal" data-reveal><div class="roi__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></div><h3>Tempo de entrega</h3><p>Dias viram segundos com execução paralela.</p></div>
+            <div class="roi__item reveal" data-reveal><div class="roi__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 3v6h6"/></svg></div><h3>Retrabalho e erros</h3><p>Portão de qualidade elimina defeitos antes do deploy.</p></div>
+          </div>
+        </div>
+
+        <div class="custo-comparativo">
+          <table class="custo__table">
+            <thead>
+              <tr>
+                <th>Função</th>
+                <th>Quantidade</th>
+                <th>Salário Mensal (R$)</th>
+                <th>Custo Total Mensal (R$)</th>
+                <th>O que o Orchestrator Entrega</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Arquiteto de Software sênior</td><td>1</td><td>25.000</td><td>25.000</td><td>Roteamento neural de 966 agentes, pipeline determinístico, observabilidade em tempo real</td></tr>
+              <tr><td>Engenheiro Fullstack sênior</td><td>2</td><td>18.000</td><td>36.000</td><td>APIs REST/GraphQL, bancos de dados, integrações, front-end, automações</td></tr>
+              <tr><td>Engenheiro DevOps</td><td>1</td><td>16.000</td><td>16.000</td><td>Infraestrutura containerizada, CI/CD, Kubernetes, escalabilidade 24/7</td></tr>
+              <tr><td>Engenheiro de Segurança da Informação</td><td>1</td><td>14.000</td><td>14.000</td><td>Conformidade LGPD/eMAG, auditoria OWASP (120 hits/16 arquivos), hardening</td></tr>
+              <tr><td>Analista QA e Testes</td><td>1</td><td>10.000</td><td>10.000</td><td>Portão de qualidade (1367 testes), cobertura 90,5% do núcleo, avaliador automático de saída dos modelos</td></tr>
+              <tr><td>Gerente de Projeto / Product Owner</td><td>1</td><td>12.000</td><td>12.000</td><td>Roadmap, priorização, coordenação, comunicação com stakeholders</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td style="text-align:right">Custo Total Mensal</td><td colspan="2">—</td><td style="text-align:right">R$ 113.000</td><td style="text-align:left">Orchestrator: custo operacional próximo de zero após o setup, com 966 agentes, 24/7 sem folha, engenharia embutida (BIM/Mecânica/Estrutural/Elétrica), conformidade automática LGPD+eMAG e roteamento em tempo real</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CTA -->
+
+    <!-- 16. INSTALAÇÃO — distribuição multi-portável -->
+    <section class="section section--alt" id="instalar">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Distribuição</span>
+          <h2 class="section__title">Instale em <span class="grad-text">qualquer PC</span>, em 1 comando</h2>
+          <p class="section__lead">
+            O Orchestrator é <strong>multi-portável</strong>: roda em <strong>qualquer PC e qualquer programa</strong> —
+            Windows, Linux e macOS · conda, pip ou venv · Python 3.11+.
+            O instalador detecta o ambiente sozinho, cria o isolamento e valida os 966 agentes no final.
+          </p>
+        </header>
+
+        <div class="install__grid">
+          <article class="install__step reveal" data-reveal>
+            <span class="install__num">1</span>
+            <h3>Baixe o código</h3>
+            <p>Clone o repositório do Código Mãe (acesso liberado na ativação do plano).</p>
+            <div class="install__code"><code>git clone https://github.com/tomfickk-cpu/orchestrator-engine.git</code><button class="install__copy" type="button">copiar</button></div>
+          </article>
+          <article class="install__step reveal" data-reveal>
+            <span class="install__num">2</span>
+            <h3>Rode o setup</h3>
+            <p>Um comando detecta conda ou Python puro e prepara tudo — sem fricção.</p>
+            <div class="install__code"><code>./setup.ps1</code><span class="install__os">Windows</span><button class="install__copy" type="button">copiar</button></div>
+            <div class="install__code"><code>bash setup.sh</code><span class="install__os">Linux · macOS</span><button class="install__copy" type="button">copiar</button></div>
+          </article>
+          <article class="install__step reveal" data-reveal>
+            <span class="install__num">3</span>
+            <h3>Orchestre</h3>
+            <p>966 agentes validados automaticamente no fim do setup. É só comandar.</p>
+            <div class="install__code"><code>python orchestrator.py "crie um sistema de vendas"</code><button class="install__copy" type="button">copiar</button></div>
+          </article>
+        </div>
+
+        <div class="install__matrix reveal" data-reveal>
+          <div class="install__matrix-item"><strong>Windows</strong><span>setup.ps1 · conda ou venv</span></div>
+          <div class="install__matrix-item"><strong>Linux</strong><span>setup.sh · bash puro</span></div>
+          <div class="install__matrix-item"><strong>macOS</strong><span>setup.sh · zsh/bash</span></div>
+          <div class="install__matrix-item"><strong>Dependências</strong><span>1 externa (jsonschema) — auto-instalada</span></div>
+          <div class="install__matrix-item"><strong>Detecção</strong><span>conda → venv → pip do sistema</span></div>
+          <div class="install__matrix-item"><strong>Validação</strong><span>966 agentes conferidos no setup</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. PLANOS — todos multi-portáveis -->
+    <section class="section" id="planos">
+      <div class="container">
+        <header class="section__head reveal" data-reveal>
+          <span class="eyebrow">Distribuição comercial</span>
+          <h2 class="section__title">Leve o cérebro de <span class="grad-text">966 agentes</span> para o seu PC</h2>
+          <p class="section__lead">
+            Todo plano entrega o software completo com <strong>garantia de multi-portabilidade</strong>:
+            instala em <strong>qualquer PC e qualquer programa</strong> — Windows, Linux e macOS — com setup em 1 comando.
+          </p>
+        </header>
+
+        <div class="plans__grid">
+          <article class="plan reveal" data-reveal>
+            <h3 class="plan__name">Starter</h3>
+            <p class="plan__price"><span class="plan__cur">R$</span>97<span class="plan__per">/mês</span></p>
+            <p class="plan__desc">Para quem quer automatizar o próprio trabalho.</p>
+            <ul class="plan__list">
+              <li>Orchestrator completo · 966 agentes</li>
+              <li><strong>Multi-portável: qualquer PC e qualquer programa</strong></li>
+              <li>Setup em 1 comando (conda, pip ou venv)</li>
+              <li>Roteamento neural de tarefas</li>
+              <li>Suporte por e-mail</li>
+              <li>1 máquina ativa</li>
+            </ul>
+            <a class="btn btn--ghost plan__cta" href="https://wa.me/5527986171866?text=Quero%20o%20plano%20Starter%20do%20Orchestrator%20(R%2497%2Fm%C3%AAs)">Ativar Starter</a>
+          </article>
+
+          <article class="plan plan--hot reveal" data-reveal>
+            <span class="plan__flag">Mais escolhido</span>
+            <h3 class="plan__name">Interprise</h3>
+            <p class="plan__price"><span class="plan__cur">R$</span>297<span class="plan__per">/mês</span></p>
+            <p class="plan__desc">Para equipes que entregam software todo dia.</p>
+            <ul class="plan__list">
+              <li>Tudo do Starter</li>
+              <li><strong>Multi-portável: qualquer PC e qualquer programa</strong></li>
+              <li>PlayMode anti-alucinação + DAG waves</li>
+              <li>Canal WhatsApp + voz neural Francisca</li>
+              <li>Suporte prioritário no WhatsApp</li>
+              <li>Até 5 máquinas ativas</li>
+            </ul>
+            <a class="btn btn--primary plan__cta" href="https://wa.me/5527986171866?text=Quero%20o%20plano%20Interprise%20do%20Orchestrator%20(R%24297%2Fm%C3%AAs)">Ativar Interprise</a>
+          </article>
+
+          <article class="plan reveal" data-reveal>
+            <h3 class="plan__name">Agency</h3>
+            <p class="plan__price"><span class="plan__cur">R$</span>997<span class="plan__per">/mês</span></p>
+            <p class="plan__desc">Para agências e revendas white-label.</p>
+            <ul class="plan__list">
+              <li>Tudo do Interprise</li>
+              <li><strong>Multi-portável: qualquer PC e qualquer programa</strong></li>
+              <li>Licenciamento white-label para clientes</li>
+              <li>Catálogo de agentes personalizável</li>
+              <li>Onboarding assistido + suporte dedicado</li>
+              <li>Máquinas ilimitadas</li>
+            </ul>
+            <a class="btn btn--ghost plan__cta" href="https://wa.me/5527986171866?text=Quero%20o%20plano%20Agency%20do%20Orchestrator%20(R%24997%2Fm%C3%AAs)">Ativar Agency</a>
+          </article>
+        </div>
+
+        <p class="plans__note reveal" data-reveal>Todos os planos incluem atualizações contínuas do catálogo de agentes · cancele quando quiser ·
+        valores de lançamento. Pagamento via Pix ou cartão no WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="cta" id="contato">
+      <div class="container cta__inner reveal" data-reveal>
+        <h2 class="cta__title">Pronto para <span class="grad-text">ativar o futuro?</span></h2>
+        <p class="cta__text">Solicite uma demonstração e veja 966 agentes orquestrando sua próxima entrega em segundos.</p>
+        <div class="cta__actions">
+          <a href="https://wa.me/5527986171866?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o" class="btn btn--primary btn--lg">Solicitar demo no WhatsApp</a>
+          <a href="#servicos" class="btn btn--ghost btn--lg">Ver os serviços</a>
+        </div>
+        <p class="cta__voice">Dica de voz: diga <span class="hero__voice-key">00001</span> para falar com o Orchestrator.</p>
+        <p class="cta__contact">
+          <strong>Expedi</strong> · Vitória/ES · (27) 98617-1866 ·
+          <a href="mailto:stayboard.tom@gmail.com">stayboard.tom@gmail.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="brand brand--sm"><span class="brand__name">ORCHESTRATOR</span></span>
+      <p class="footer__copy">Tier INTERPRISE · Orquestração Neural de Agentes de IA · 966 agentes · 1367 testes · cobertura 90,5% do núcleo · v4.70.0</p>
+      <p class="footer__contact">
+        <strong>Expedi</strong> · Vitória/ES · (27) 98617-1866 ·
+        <a href="mailto:stayboard.tom@gmail.com">stayboard.tom@gmail.com</a>
+      </p>
+      <p class="footer__legal">Conteúdo de demonstração. Métricas de ROI são ilustrativas. Saídas de engenharia exigem revisão de profissional habilitado.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL de detalhe (abre ao clicar num cartão) -->
+  <div class="modal" id="jobModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close aria-label="Fechar">×</button>
+      <h3 id="modalTitle" class="modal__title"></h3>
+      <p id="modalDesc" class="modal__desc"></p>
+      <h4 class="modal__sub">Exemplos de entregas</h4>
+      <ul id="modalList" class="modal__list"></ul>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

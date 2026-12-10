@@ -1,0 +1,84 @@
+# template.yaml — artefato de prova do agente `serverless-functions`
+# SAM template: API → Lambda → SQS (DLQ) → Lambda consumer → DynamoDB
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Pedidos API — arquitetura serverless orientada a eventos.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 256
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref PedidosTable
+
+Resources:
+  PedidosTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pedido_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pedido_id
+          KeyType: HASH
+
+  PedidosQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 90
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt PedidosDLQ.Arn
+        maxReceiveCount: 3
+
+  PedidosDLQ:
+    Type: AWS::SQS::Queue
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.api_handler
+      CodeUri: src/
+      Policies:
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt PedidosQueue.QueueName
+      Events:
+        CriarPedido:
+          Type: Api
+          Properties:
+            Path: /pedidos
+            Method: post
+
+  ConsumerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.consumer_handler
+      CodeUri: src/
+      ReservedConcurrentExecutions: 5
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PedidosTable
+      Events:
+        ProcessarFila:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt PedidosQueue.Arn
+            BatchSize: 10
+            MaximumBatchingWindowInSeconds: 5
+
+  AlertaDiario:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.alerta_handler
+      CodeUri: src/
+      Events:
+        CronDiario:
+          Type: Schedule
+          Properties:
+            Schedule: cron(0 11 * * ? *)
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/pedidos"

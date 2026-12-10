@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" width="400" height="380" role="img" aria-label="Cerebro inteligente do Orchestrator">
+  <defs>
+    <linearGradient id="brainGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- halo -->
+  <circle cx="200" cy="190" r="160" fill="url(#coreGlow)"/>
+
+  <!-- pulso externo -->
+  <circle cx="200" cy="190" r="150" fill="none" stroke="#22d3ee" stroke-width="1" opacity="0.35">
+    <animate attributeName="r" values="120;165;120" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.45;0;0.45" dur="4.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- contorno do cerebro -->
+  <g filter="url(#glow)" fill="none" stroke="url(#brainGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 58 C 150 48, 88 70, 78 132 C 68 184, 90 246, 142 276 C 172 296, 200 288, 200 272 Z"/>
+    <path d="M200 58 C 250 48, 312 70, 322 132 C 332 184, 310 246, 258 276 C 228 296, 200 288, 200 272 Z"/>
+    <path d="M200 58 C 194 110, 206 162, 200 214 C 195 252, 206 274, 200 288" stroke-dasharray="2 7" opacity="0.8"/>
+    <path d="M118 112 C 142 100, 152 134, 128 154"/>
+    <path d="M108 176 C 136 170, 146 202, 120 218"/>
+    <path d="M132 244 C 150 236, 158 258, 140 270"/>
+    <path d="M282 112 C 258 100, 248 134, 272 154"/>
+    <path d="M292 176 C 264 170, 254 202, 280 218"/>
+    <path d="M268 244 C 250 236, 242 258, 260 270"/>
+  </g>
+
+  <!-- conexoes neurais -->
+  <g stroke="url(#brainGrad)" stroke-width="1.3" opacity="0.65">
+    <line x1="140" y1="132" x2="200" y2="162"/>
+    <line x1="200" y1="162" x2="260" y2="132"/>
+    <line x1="128" y1="200" x2="200" y2="212"/>
+    <line x1="200" y1="212" x2="272" y2="200"/>
+    <line x1="150" y1="252" x2="200" y2="232"/>
+    <line x1="200" y1="232" x2="250" y2="252"/>
+    <line x1="140" y1="132" x2="128" y2="200"/>
+    <line x1="260" y1="132" x2="272" y2="200"/>
+  </g>
+
+  <!-- nos -->
+  <g fill="#22d3ee" filter="url(#glow)">
+    <circle cx="140" cy="132" r="4.5"/>
+    <circle cx="200" cy="162" r="5.5"/>
+    <circle cx="260" cy="132" r="4.5"/>
+    <circle cx="128" cy="200" r="4.5"/>
+    <circle cx="200" cy="212" r="5.5"/>
+    <circle cx="272" cy="200" r="4.5"/>
+    <circle cx="150" cy="252" r="4"/>
+    <circle cx="200" cy="232" r="4.5"/>
+    <circle cx="250" cy="252" r="4"/>
+  </g>
+  <g fill="#a855f7" filter="url(#glow)">
+    <circle cx="170" cy="100" r="3"/>
+    <circle cx="230" cy="100" r="3"/>
+    <circle cx="185" cy="270" r="3"/>
+    <circle cx="215" cy="270" r="3"/>
+  </g>
+
+  <!-- nucleo brilhante -->
+  <circle cx="200" cy="190" r="9" fill="#e6edf3" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.7;1;0.7" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+</svg>
